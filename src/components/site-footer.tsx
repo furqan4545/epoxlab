@@ -91,18 +91,12 @@ export function SiteFooter() {
           {/* Contact */}
           <div className="md:col-span-2">
             <p className="label mb-4">Get in touch</p>
-            <ul className="space-y-2.5">
-              <li>
-                <a href={`mailto:${COMPANY.emails.general}`} className="link-underline text-sm text-mist-400 transition-colors hover:text-paper-50">
-                  {COMPANY.emails.general}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${COMPANY.emails.support}`} className="link-underline text-sm text-mist-400 transition-colors hover:text-paper-50">
-                  {COMPANY.emails.support}
-                </a>
-              </li>
-            </ul>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="link-underline text-sm text-mist-400 transition-colors hover:text-paper-50"
+            >
+              {COMPANY.email}
+            </a>
           </div>
         </div>
 

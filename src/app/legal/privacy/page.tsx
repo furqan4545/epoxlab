@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <p>
         {COMPANY.legalName} is the data controller for personal data processed across our
         products. You can reach our privacy contact at{" "}
-        <a href={`mailto:${COMPANY.emails.privacy}`}>{COMPANY.emails.privacy}</a>.
+        <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
       </p>
 
       <h2>2. What we collect</h2>
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
         defined under the CCPA.
       </p>
       <p>
-        Email <a href={`mailto:${COMPANY.emails.privacy}`}>{COMPANY.emails.privacy}</a> and
+        Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> and
         we will respond within 30 days. We will not treat you differently for exercising a
         right. If you are in the UK or EEA and are unhappy with our response, you may
         complain to your local supervisory authority.
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
 
       <h2>11. Contact</h2>
       <p>
-        <a href={`mailto:${COMPANY.emails.privacy}`}>{COMPANY.emails.privacy}</a>, or by
+        <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, or by
         post to {COMPANY.legalName}, {COMPANY.address.line1}, {COMPANY.address.city},{" "}
         {COMPANY.address.region} {COMPANY.address.postal}, {COMPANY.address.country}.
       </p>

@@ -67,7 +67,7 @@ export default function RefundsPage() {
 
       <h2>5. How to ask</h2>
       <p>
-        Email <a href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a> from
+        Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> from
         the address on the account, with the product name and the date of the charge.
         Approved refunds go back to the original payment method, and Stripe typically takes
         5 to 10 business days to settle it.
@@ -88,7 +88,7 @@ export default function RefundsPage() {
 
       <h2>8. Contact</h2>
       <p>
-        <a href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a> for
+        <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> for
         anything about a charge, a renewal, or a refund.
       </p>
     </LegalPage>

@@ -28,12 +28,8 @@ export const COMPANY = {
 
   founded: "2026",
 
-  emails: {
-    general: "hello@epoxlab.com",
-    support: "support@epoxlab.com",
-    privacy: "privacy@epoxlab.com",
-    legal: "legal@epoxlab.com",
-  },
+  /** One address for everything: support, billing, privacy, legal, press. */
+  email: "hello@epoxlab.com",
 
   /**
    * TODO(founder): replace with the registered address on the LLC filing.

@@ -30,14 +30,18 @@ npm run lint
 | `src/components/logo.tsx` | The mark and lockup |
 | `public/brand/` | Logo SVGs and the exported PNG set |
 | `src/app/opengraph-image.tsx` | Generated 1200×630 share card |
+| `src/components/structured-data.tsx` | JSON-LD: Organization, WebSite, product ItemList |
+| `src/app/llms.txt/route.ts` | Plain-text brief for answer engines |
+| `src/app/robots.ts` | Crawl rules, AI crawlers named explicitly |
 
 ## Before this goes live
 
 1. **Fill in the registered address** in `src/lib/company.ts`. It renders as
    `[Registered address]` in the footer, on `/contact`, and in all three legal
    pages until you do.
-2. **Set up the four mailboxes** on the domain: `hello@`, `support@`, `privacy@`,
-   `legal@`. Every one of them is printed on the site.
+2. **Set up `hello@epoxlab.com`.** It is the only address on the site, and it
+   carries support, billing, privacy requests, legal notices and press. It is also
+   the `email` in the JSON-LD and in `/llms.txt`.
 3. **Write the two missing products.** `viralme` and `friday` in `company.ts` are
    marked `draft: true` and are hidden from the site. Give each a tagline,
    description, and category, then flip the flag.
@@ -66,6 +70,25 @@ so it stays a single colour everywhere.
 
 Use the SVG for print, embroidery, and anything above 1024px. The lockup PNGs are
 rendered with the site's own Geist, so they match the header exactly.
+
+## Search and answer engines
+
+- **JSON-LD** on every page: `Organization` (legal name, email, address, logo),
+  `WebSite`, and an `ItemList` of the products as `SoftwareApplication` entries
+  with their billing model. All generated from `company.ts`, so it cannot drift.
+- **`/llms.txt`** restates the company, the products, the policies and the billing
+  model in plain text, so a model summarising Epoxlab quotes facts instead of
+  guessing.
+- **`robots.txt`** allows the answer-engine crawlers by name (GPTBot, ClaudeBot,
+  PerplexityBot, Google-Extended and others). Being quotable is worth more here
+  than the crawl budget costs.
+- **Share cards** are Open Graph plus Twitter tags with explicit width, height,
+  type and alt. The image resolves to an absolute `https://epoxlab.com/...` URL in
+  production, which is the thing WhatsApp, KakaoTalk and LinkedIn all require.
+
+After deploying, prime the caches once: LinkedIn Post Inspector, X Card Validator,
+and Facebook Sharing Debugger. KakaoTalk and WhatsApp cache hard and have no
+public purge tool, so get the card right before sharing the link widely.
 
 ## Design notes
 

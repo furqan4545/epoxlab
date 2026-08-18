@@ -4,6 +4,7 @@ import "./globals.css";
 import { COMPANY } from "@/lib/company";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { StructuredData } from "@/components/structured-data";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -43,10 +44,31 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@furqanali",
+    creator: "@furqanali",
     title: `${COMPANY.name} — ${COMPANY.tagline}`,
     description: COMPANY.mission,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  keywords: [
+    "Epoxlab",
+    "Epoxlab LLC",
+    "software studio",
+    "marketing automation software",
+    "content production software",
+    "HardLaunch",
+    "Skedwave",
+    "ScreenShow",
+    "BetterSearch",
+  ],
+  authors: [{ name: COMPANY.legalName, url: COMPANY.url }],
+  creator: COMPANY.legalName,
+  publisher: COMPANY.legalName,
+  category: "technology",
 };
 
 export default function RootLayout({
@@ -56,6 +78,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <StructuredData />
+      </head>
       <body
         className={`${dmSans.variable} ${dmMono.variable} ${bricolage.variable} grain antialiased`}
       >

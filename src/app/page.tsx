@@ -252,10 +252,10 @@ export default function Home() {
                 </span>
               </Link>
               <a
-                href={`mailto:${COMPANY.emails.general}`}
+                href={`mailto:${COMPANY.email}`}
                 className="rounded-full border border-ink-600 px-6 py-3 text-sm text-paper-50 transition-all duration-300 hover:border-volt-400 hover:text-volt-300"
               >
-                {COMPANY.emails.general}
+                {COMPANY.email}
               </a>
             </div>
           </div>

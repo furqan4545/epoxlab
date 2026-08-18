@@ -34,7 +34,7 @@ export default function TermsPage() {
         <li>You must be at least 18 years old and able to form a binding contract.</li>
         <li>You are responsible for everything that happens under your account, including keeping your credentials secret.</li>
         <li>One person or company per account. Sharing a single seat across an organisation is not permitted where a product prices by seat.</li>
-        <li>Tell us promptly at <a href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a> if you believe your account has been accessed without your permission.</li>
+        <li>Tell us promptly at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> if you believe your account has been accessed without your permission.</li>
       </ul>
 
       <h2>3. Subscriptions, billing, and renewal</h2>
@@ -161,7 +161,7 @@ export default function TermsPage() {
       <h2>14. Contact</h2>
       <p>
         Questions about these terms go to{" "}
-        <a href={`mailto:${COMPANY.emails.legal}`}>{COMPANY.emails.legal}</a>, or by post to{" "}
+        <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, or by post to{" "}
         {COMPANY.legalName}, {COMPANY.address.line1}, {COMPANY.address.city},{" "}
         {COMPANY.address.region} {COMPANY.address.postal}, {COMPANY.address.country}.
       </p>
