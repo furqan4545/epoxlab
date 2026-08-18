@@ -32,26 +32,26 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <p className="label flex items-center gap-3">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-resin-400" />
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-volt-400" />
               {COMPANY.legalName} · Independent studio
             </p>
           </Reveal>
 
           <Reveal delay={80}>
             <h1 className="font-display mt-8 max-w-4xl text-[2.75rem] leading-[1.02] text-paper-50 sm:text-6xl md:text-[4.5rem]">
-              The first one is craft.
+              Nobody should have to
               <br />
-              The next hundred
+              do the same job
               <br className="hidden sm:block" />{" "}
-              <span className="text-resin-300">should be software.</span>
+              <span className="text-volt-300">twice.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-9 max-w-xl text-lg leading-relaxed text-mist-400">
-              We build tools that turn one good piece of work into a hundred. One video
-              becomes twenty. One calendar posts for a month. One recording ships looking
-              edited.
+              We build software for the half of the work that is pure repetition. Four
+              tools, sold direct, each one built because we needed it first and could not
+              buy it.
             </p>
           </Reveal>
 
@@ -59,7 +59,7 @@ export default function Home() {
             <div className="mt-11 flex flex-wrap items-center gap-3">
               <Link
                 href="#portfolio"
-                className="group inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-resin-300"
+                className="group inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-volt-300"
               >
                 See the portfolio
                 <span className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -68,7 +68,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full border border-ink-600 px-6 py-3 text-sm text-paper-50 transition-all duration-300 hover:border-resin-400 hover:text-resin-300"
+                className="rounded-full border border-ink-600 px-6 py-3 text-sm text-paper-50 transition-all duration-300 hover:border-volt-400 hover:text-volt-300"
               >
                 Get in touch
               </Link>
@@ -127,7 +127,7 @@ export default function Home() {
           <div>
             <p className="label">Portfolio</p>
             <h2 className="font-display mt-4 text-4xl text-paper-50 md:text-5xl">
-              What we build and sell
+              What we build
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-mist-500">
@@ -143,12 +143,12 @@ export default function Home() {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block border-t border-ink-700/70 py-10 transition-colors duration-500 hover:border-resin-400/50 md:py-12"
+                className="group relative block border-t border-ink-700/70 py-10 transition-colors duration-500 hover:border-volt-400/50 md:py-12"
               >
                 {/* amber wash on hover */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-linear-to-b from-resin-400/[0.06] to-transparent transition-transform duration-500 ease-out group-hover:scale-y-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-linear-to-b from-volt-400/[0.06] to-transparent transition-transform duration-500 ease-out group-hover:scale-y-100"
                 />
 
                 <div className="relative grid gap-6 md:grid-cols-12 md:gap-10">
@@ -157,7 +157,7 @@ export default function Home() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h3 className="font-display text-3xl text-paper-50 transition-colors duration-300 group-hover:text-resin-300 md:text-[2.125rem]">
+                      <h3 className="font-display text-3xl text-paper-50 transition-colors duration-300 group-hover:text-volt-300 md:text-[2.125rem]">
                         {p.name}
                       </h3>
                       <p className="mt-2 text-sm text-mist-500">{p.tagline}</p>
@@ -179,10 +179,10 @@ export default function Home() {
                   </div>
 
                   <div className="flex items-center justify-between gap-4 md:col-span-2 md:flex-col md:items-end md:justify-start md:gap-4">
-                    <span className="font-mono text-xs text-mist-500 transition-colors duration-300 group-hover:text-resin-300/80">
+                    <span className="font-mono text-xs text-mist-500 transition-colors duration-300 group-hover:text-volt-300/80">
                       {p.domain}
                     </span>
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-600 text-paper-50 transition-all duration-500 ease-out group-hover:border-resin-400 group-hover:bg-resin-400 group-hover:text-ink-950">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-600 text-paper-50 transition-all duration-500 ease-out group-hover:border-volt-400 group-hover:bg-volt-400 group-hover:text-ink-950">
                       <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
                         <path
                           d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
@@ -218,7 +218,7 @@ export default function Home() {
         <div className="mt-16 grid gap-px overflow-hidden rounded-2xl bg-ink-700/70 sm:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <Reveal key={p.n} delay={i * 70} className="bg-ink-900 p-8 md:p-10">
-              <span className="label text-resin-400/80">{p.n}</span>
+              <span className="label text-volt-400/80">{p.n}</span>
               <h3 className="font-display mt-4 text-2xl text-paper-50">{p.title}</h3>
               <p className="mt-3 leading-relaxed text-mist-400">{p.body}</p>
             </Reveal>
@@ -244,7 +244,7 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-resin-300"
+                className="group inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-volt-300"
               >
                 Contact the studio
                 <span className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -253,7 +253,7 @@ export default function Home() {
               </Link>
               <a
                 href={`mailto:${COMPANY.emails.general}`}
-                className="rounded-full border border-ink-600 px-6 py-3 text-sm text-paper-50 transition-all duration-300 hover:border-resin-400 hover:text-resin-300"
+                className="rounded-full border border-ink-600 px-6 py-3 text-sm text-paper-50 transition-all duration-300 hover:border-volt-400 hover:text-volt-300"
               >
                 {COMPANY.emails.general}
               </a>

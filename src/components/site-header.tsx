@@ -44,7 +44,7 @@ export function SiteHeader() {
           ))}
           <Link
             href="/#portfolio"
-            className="rounded-full border border-ink-600 px-4 py-1.5 text-sm text-paper-50 transition-all duration-300 hover:border-resin-400 hover:text-resin-300"
+            className="rounded-full border border-ink-600 px-4 py-1.5 text-sm text-paper-50 transition-all duration-300 hover:border-volt-400 hover:text-volt-300"
           >
             Our products
           </Link>

@@ -75,7 +75,7 @@ export default function AboutPage() {
           {PRINCIPLES.map((p, i) => (
             <Reveal key={p.n} delay={i * 60} className="grid gap-4 bg-ink-900 p-8 md:grid-cols-12 md:gap-10 md:p-10">
               <div className="md:col-span-4">
-                <span className="label text-resin-400/80">{p.n}</span>
+                <span className="label text-volt-400/80">{p.n}</span>
                 <h2 className="font-display mt-3 text-2xl text-paper-50">{p.title}</h2>
               </div>
               <p className="leading-relaxed text-mist-400 md:col-span-8">{p.body}</p>
@@ -91,7 +91,7 @@ export default function AboutPage() {
           </h2>
           <Link
             href="/#portfolio"
-            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-resin-300"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-volt-300"
           >
             See the portfolio
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>

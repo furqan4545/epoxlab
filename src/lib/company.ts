@@ -12,11 +12,11 @@ export const COMPANY = {
   legalName: "Epoxlab, LLC",
   domain: "epoxlab.com",
   url: "https://epoxlab.com",
-  tagline: "Tools for the work that repeats.",
+  tagline: "Software that does the boring half.",
 
   /** The one-liner. Marketing voice. */
   mission:
-    "Epoxlab builds tools that turn one good piece of work into a hundred.",
+    "Epoxlab builds software that does the parts of a job nobody should have to do twice.",
 
   /**
    * Long form, written for payment and platform review. Covers the four
@@ -24,7 +24,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab builds tools that turn one good piece of work into a hundred: software that automates marketing and content production. Our customers are small businesses, marketing teams, and independent creators, and each of them subscribes on the product's own website. Plans are billed by card through Stripe, access arrives instantly in the browser or as a licensed desktop download, and anyone can cancel from their own billing page at any time.",
+    "Epoxlab builds software that does the parts of a job nobody should have to do twice, across marketing and content production. Our customers are small businesses, marketing teams, and independent creators, and each of them subscribes on the product's own website. Plans are billed by card through Stripe, access arrives instantly in the browser or as a licensed desktop download, and anyone can cancel from their own billing page at any time.",
 
   founded: "2026",
 

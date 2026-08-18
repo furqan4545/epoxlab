@@ -25,7 +25,7 @@ export function LegalPage({
 
       <div
         className="mt-12 space-y-8 leading-relaxed text-mist-400
-          [&_a]:text-resin-300 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-resin-200
+          [&_a]:text-volt-300 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-volt-200
           [&_h2]:font-display [&_h2]:mt-14 [&_h2]:text-2xl [&_h2]:text-paper-50 [&_h2]:first:mt-0
           [&_h3]:mt-8 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-paper-100
           [&_li]:pl-1 [&_p+p]:mt-4

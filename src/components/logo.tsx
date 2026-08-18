@@ -59,7 +59,7 @@ export function Logo({
       className={`group inline-flex items-center gap-2.5 text-paper-50 ${className}`}
       aria-label="Epoxlab home"
     >
-      <Mark className={`${markClass} transition-colors duration-300 group-hover:text-resin-300`} />
+      <Mark className={`${markClass} transition-colors duration-300 group-hover:text-volt-300`} />
       <Wordmark className={textClass} />
     </Link>
   );

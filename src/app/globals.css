@@ -3,38 +3,38 @@
 /* ---------------------------------------------------------------------------
    Epoxlab design tokens
 
-   The palette is built from cured epoxy: near black resin, warm paper, and a
-   single amber that reads as light passing through the pour. One accent only.
-   Everything else is contrast and space.
+   Cool graphite base, cool paper, one high voltage accent. Deliberately kept
+   away from warm neutrals and warm accents, which belong to a different brand
+   in this portfolio. One accent only; everything else is contrast and space.
 --------------------------------------------------------------------------- */
 
 @theme {
-  /* Ink: the base. Warm undertone, never pure black. */
-  --color-ink-950: #08080a;
-  --color-ink-900: #0c0c10;
-  --color-ink-850: #101016;
-  --color-ink-800: #16161d;
-  --color-ink-700: #1f1f28;
-  --color-ink-600: #2c2c38;
-  --color-ink-500: #3d3d4b;
+  /* Ink: the base. Cool undertone, never pure black. */
+  --color-ink-950: #08090c;
+  --color-ink-900: #0c0e12;
+  --color-ink-850: #101319;
+  --color-ink-800: #161a21;
+  --color-ink-700: #1f242d;
+  --color-ink-600: #2c3340;
+  --color-ink-500: #3d4655;
 
-  /* Paper: warm off white, for inverted sections and body copy. */
-  --color-paper-50: #faf8f4;
-  --color-paper-100: #f2eee6;
-  --color-paper-200: #e2ddd2;
-  --color-paper-400: #a8a396;
+  /* Paper: cool off white, for inverted sections and body copy. */
+  --color-paper-50: #f4f6f8;
+  --color-paper-100: #e8ecf0;
+  --color-paper-200: #d2d9e0;
+  --color-paper-400: #98a2ae;
 
   /* Muted text on ink. */
-  --color-mist-400: #9a9aa8;
-  --color-mist-500: #7c7c8a;
-  --color-mist-600: #5e5e6b;
+  --color-mist-400: #94a0b0;
+  --color-mist-500: #74808f;
+  --color-mist-600: #55606e;
 
-  /* Resin: the accent. Used sparingly, mostly as a hairline or a glow. */
-  --color-resin-200: #ffd9a0;
-  --color-resin-300: #ffc46b;
-  --color-resin-400: #f0a93c;
-  --color-resin-500: #e08f1c;
-  --color-resin-600: #b96f10;
+  /* Volt: the accent. Used sparingly, mostly as a hairline or a glow. */
+  --color-volt-200: #e9fcb4;
+  --color-volt-300: #d6f87e;
+  --color-volt-400: #c2f24c;
+  --color-volt-500: #a5d92c;
+  --color-volt-600: #7fae1b;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -42,9 +42,9 @@
 /* Inlined, not emitted to :root: next/font declares --font-* on <body>, so a
    :root-level var() reference would resolve against an undefined value. */
 @theme inline {
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
 /* --------------------------------------------------------------------------- */
@@ -61,35 +61,34 @@ html {
 body {
   background-color: var(--color-ink-950);
   color: var(--color-paper-50);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "cv11", "ss01";
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-resin-400);
+  background-color: var(--color-volt-400);
   color: var(--color-ink-950);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-resin-400);
+  outline: 2px solid var(--color-volt-400);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 /* Display type wants tighter tracking and a shorter leading than the default. */
 .font-display {
-  font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
 }
 
 /* Small uppercase mono labels. The site's connective tissue. */
 .label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -121,11 +120,11 @@ body {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
 }
 
-/* The resin glow. One soft amber bloom, never more than one per viewport. */
+/* The volt glow. One soft amber bloom, never more than one per viewport. */
 .bloom {
   background: radial-gradient(
     ellipse 50% 40% at 50% 0%,
-    color-mix(in oklab, var(--color-resin-400) 18%, transparent) 0%,
+    color-mix(in oklab, var(--color-volt-400) 18%, transparent) 0%,
     transparent 70%
   );
 }

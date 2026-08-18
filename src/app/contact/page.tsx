@@ -60,7 +60,7 @@ export default function ContactPage() {
               <p className="label">{r.label}</p>
               <a
                 href={`mailto:${r.email}`}
-                className="link-underline font-display mt-4 inline-block text-2xl text-paper-50 transition-colors hover:text-resin-300"
+                className="link-underline font-display mt-4 inline-block text-2xl text-paper-50 transition-colors hover:text-volt-300"
               >
                 {r.email}
               </a>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="group flex items-center justify-between gap-4 bg-ink-900 px-5 py-4 transition-colors hover:bg-ink-850"
                   >
-                    <span className="text-paper-50 transition-colors group-hover:text-resin-300">
+                    <span className="text-paper-50 transition-colors group-hover:text-volt-300">
                       {p.name}
                     </span>
                     <span className="font-mono text-xs text-mist-500">{p.domain}</span>
@@ -119,7 +119,7 @@ export default function ContactPage() {
               Written notices under any of our terms should be sent to{" "}
               <a
                 href={`mailto:${COMPANY.emails.legal}`}
-                className="text-resin-300 underline underline-offset-4 hover:text-resin-200"
+                className="text-volt-300 underline underline-offset-4 hover:text-volt-200"
               >
                 {COMPANY.emails.legal}
               </a>{" "}

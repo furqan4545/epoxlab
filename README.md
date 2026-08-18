@@ -59,7 +59,7 @@ so it stays a single colour everywhere.
 | `epoxlab-icon-{1024,512,256}-black.png` | Mark, ink on transparent. For light backgrounds. |
 | `epoxlab-tile-dark-*.png` | App icon, rounded dark tile. 1024 down to 32. |
 | `epoxlab-tile-light-*.png` | Same on paper. |
-| `epoxlab-tile-amber-*.png` | Same on the accent. |
+| `epoxlab-tile-volt-*.png` | Same on the accent. |
 | `epoxlab-logo-light-{400,200}.png` | Full lockup, paper on transparent. |
 | `epoxlab-logo-dark-{400,200}.png` | Full lockup, ink on transparent. |
 | `epoxlab-mark*.svg` | Vector source. Scale these for anything printed. |
@@ -69,9 +69,15 @@ rendered with the site's own Geist, so they match the header exactly.
 
 ## Design notes
 
-Dark base, warm paper text, one amber accent, used as a hairline or a glow and
-never as a fill. Display type is Instrument Serif, UI is Geist, labels are Geist
-Mono in caps.
+Cool graphite base, cool paper text, one high voltage lime accent used as a
+hairline or a glow and never as a fill. Display type is Bricolage Grotesque, UI is
+DM Sans, labels are DM Mono in caps.
+
+**Deliberately shares nothing with HardLaunch.** That brand runs Geist, Geist Mono
+and Instrument Serif on a cream `#faf7f0` ground with a terracotta `#cc785c`
+primary. Epoxlab is a different company in the same portfolio and has to read that
+way, so the type system and the neutrals are cool where HardLaunch is warm. Do not
+reintroduce Geist, Instrument Serif, or any warm neutral here.
 
 The mark is two identical tiles overlapped with their shared area knocked out, so
 the seam where they bonded is the only thing you see. Epoxy is two parts that are

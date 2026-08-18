@@ -5,10 +5,10 @@ export const alt = `${COMPANY.name} — ${COMPANY.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#0c0c10";
-const PAPER = "#faf8f4";
-const RESIN = "#f0a93c";
-const MIST = "#7c7c8a";
+const INK = "#0c0e12";
+const PAPER = "#f4f6f8";
+const VOLT = "#c2f24c";
+const MIST = "#74808f";
 
 /** The mark. Satori renders inline SVG paths, so this is the real geometry. */
 function Mark({ size }: { size: number }) {
@@ -52,9 +52,9 @@ export default async function Image() {
               letterSpacing: -2.2,
             }}
           >
-            <div style={{ display: "flex" }}>The first one is craft.</div>
-            <div style={{ display: "flex" }}>The next hundred</div>
-            <div style={{ display: "flex", color: RESIN }}>should be software.</div>
+            <div style={{ display: "flex" }}>Nobody should have to</div>
+            <div style={{ display: "flex" }}>do the same job</div>
+            <div style={{ display: "flex", color: VOLT }}>twice.</div>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default async function Image() {
               justifyContent: "space-between",
               fontSize: 21,
               color: MIST,
-              borderTop: `1px solid #1f1f28`,
+              borderTop: `1px solid #1f242d`,
               paddingTop: 20,
             }}
           >
