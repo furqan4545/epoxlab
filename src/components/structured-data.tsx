@@ -37,7 +37,7 @@ export function StructuredData() {
       contactType: "customer support",
       availableLanguage: ["English"],
     },
-    sameAs: LIVE_PRODUCTS.map((p) => p.url),
+    sameAs: [COMPANY.social.x, COMPANY.social.linkedin].filter(Boolean),
   };
 
   const website = {
@@ -53,7 +53,7 @@ export function StructuredData() {
   const catalogue = {
     "@type": "ItemList",
     "@id": `${COMPANY.url}/#products`,
-    name: "Epoxlab products",
+    name: "Products built by Epoxlab",
     numberOfItems: LIVE_PRODUCTS.length,
     itemListElement: LIVE_PRODUCTS.map((p, i) => ({
       "@type": "ListItem",
@@ -65,7 +65,7 @@ export function StructuredData() {
         description: p.description,
         applicationCategory: p.category,
         operatingSystem: p.delivery === "macOS app" ? "macOS" : "Web browser",
-        publisher: { "@id": `${COMPANY.url}/#organization` },
+        creator: { "@id": `${COMPANY.url}/#organization` },
         offers: {
           "@type": "Offer",
           category: p.billing,

@@ -35,12 +35,13 @@ ${COMPANY.descriptionLong}
 - Founded: ${COMPANY.founded}
 - Registered office: ${COMPANY.address.line1}, ${COMPANY.address.city}, ${COMPANY.address.region} ${COMPANY.address.postal}, ${COMPANY.address.country}
 
-Epoxlab is the holding company for the products below. Each is sold on its own
-website, on its own subscription, to its own customers. Payments are processed by
-Stripe. Every plan is self serve and cancellable by the customer from inside the
-product, without contacting us.
+Epoxlab is the software studio that builds the products below. It is their builder,
+not necessarily their owner; some are operated by separate legal entities. Each
+product is sold on its own website, on its own subscription, to its own users.
+Payments are processed by Stripe. Every plan is self serve and cancellable from
+inside the product, without contacting anyone.
 
-## Products
+## Products we build
 
 ${products}
 

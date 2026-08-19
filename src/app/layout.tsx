@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@furqanali",
-    creator: "@furqanali",
+    site: COMPANY.social.handle,
+    creator: COMPANY.social.handle,
     title: `${COMPANY.name} — ${COMPANY.tagline}`,
     description: COMPANY.mission,
   },

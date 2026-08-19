@@ -18,14 +18,14 @@ export default function AboutPage() {
           <Reveal>
             <p className="label">About</p>
             <h1 className="font-display mt-7 max-w-3xl text-[2.75rem] leading-[1.04] text-paper-50 sm:text-6xl">
-              A studio that keeps what it builds.
+              Four products. One small team.
             </h1>
           </Reveal>
           <Reveal delay={100}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-mist-400">
-              {COMPANY.legalName} is the company behind {LIVE_PRODUCTS.length} tools. We do
-              not raise, we do not flip, and we do not build anything we would not use on
-              our own work the same week.
+              {COMPANY.legalName} is the studio that builds {LIVE_PRODUCTS.length} software
+              products. We do not raise, we do not flip, and we do not build anything we
+              would not use on our own work the same week.
             </p>
           </Reveal>
         </div>

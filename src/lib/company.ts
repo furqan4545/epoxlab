@@ -24,7 +24,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab builds software that does the parts of a job nobody should have to do twice, across marketing and content production. Our customers are small businesses, marketing teams, and independent creators, and each of them subscribes on the product's own website. Plans are billed by card through Stripe, access arrives instantly in the browser or as a licensed desktop download, and anyone can cancel from their own billing page at any time.",
+    "Epoxlab is a software studio. We build products that do the parts of a job nobody should have to do twice, across marketing and content production. The people who use them are small businesses, marketing teams, and independent creators, and each product is sold on its own website on a monthly subscription billed by card through Stripe. Access arrives instantly in the browser or as a licensed desktop download, and anyone can cancel from their own billing page at any time.",
 
   founded: "2026",
 
@@ -45,8 +45,9 @@ export const COMPANY = {
   },
 
   social: {
-    x: "https://x.com/furqanali",
-    linkedin: "",
+    x: "https://x.com/iamfurqanalii",
+    linkedin: "https://linkedin.com/in/iamfurqanalii",
+    handle: "@iamfurqanalii",
   },
 } as const;
 

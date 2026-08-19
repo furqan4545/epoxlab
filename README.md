@@ -1,12 +1,17 @@
 # epoxlab.com
 
-The holding-company site for **Epoxlab, LLC** — the entity behind HardLaunch,
-Skedwave, ScreenShow, and BetterSearch.
+The studio site for **Epoxlab, LLC**, the team that builds HardLaunch, Skedwave,
+ScreenShow, and BetterSearch.
 
-Its main job, beyond looking like something, is to be the business website on the
-Stripe account: a payment reviewer opens this domain and has to find what is sold,
-who buys it, how it is billed, how to contact a human, and the legal pages. All of
-that is here.
+Epoxlab is the **builder** of these products, not their owner. Some are operated by
+other entities: Skedwave, for one, names `Transpify Co. Ltd` as its legal operator
+in its own repo. Keep the copy on this site in the building voice and do not write
+anything that claims ownership of a product.
+
+Its other job, beyond looking like something, is to be the business website on the
+Stripe account: a payment reviewer opens this domain and has to find what is built
+and sold, who uses it, how it is billed, how to contact a human, and the legal
+pages. All of that is here.
 
 ## Stack
 
