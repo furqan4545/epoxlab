@@ -75,15 +75,17 @@ function ClientCase({ client, index }: { client: Client; index: number }) {
             {client.tags.map((tag) => (
               <Chip key={tag}>{tag}</Chip>
             ))}
-            <a
-              href={client.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group ml-auto inline-flex items-center gap-1.5 text-sm text-paper-50 transition-colors duration-300 hover:text-volt-300"
-            >
-              <span className="link-underline">Visit {client.domain}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            {client.url ? (
+              <a
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group ml-auto inline-flex items-center gap-1.5 text-sm text-paper-50 transition-colors duration-300 hover:text-volt-300"
+              >
+                <span className="link-underline">Visit {client.domain}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
@@ -165,17 +167,23 @@ export default function Home() {
           <Reveal delay={320}>
             <div className="mt-20 flex flex-wrap items-baseline gap-x-12 gap-y-4 border-t border-ink-700/70 pt-8">
               <p className="label basis-full sm:basis-auto">Trusted by</p>
-              {LIVE_CLIENTS.map((c) => (
-                <a
-                  key={c.slug}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-display text-2xl text-paper-50/80 transition-colors duration-300 hover:text-volt-300"
-                >
-                  {c.name}
-                </a>
-              ))}
+              {LIVE_CLIENTS.map((c) =>
+                c.url ? (
+                  <a
+                    key={c.slug}
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display text-2xl text-paper-50/80 transition-colors duration-300 hover:text-volt-300"
+                  >
+                    {c.name}
+                  </a>
+                ) : (
+                  <span key={c.slug} className="font-display text-2xl text-paper-50/80">
+                    {c.name}
+                  </span>
+                ),
+              )}
             </div>
           </Reveal>
         </div>

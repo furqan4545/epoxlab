@@ -161,9 +161,12 @@ export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.draft);
 export type Client = {
   slug: string;
   name: string;
-  /** The client's own public website. Never the software we built for them. */
-  url: string;
-  domain: string;
+  /**
+   * The client's own public website. Never the software we built for them.
+   * Left out when a client is named generically and shows no link.
+   */
+  url?: string;
+  domain?: string;
   /** Who they are, in a few words. */
   kind: string;
   /** What we built for them, in plain words. */
@@ -211,17 +214,14 @@ export const CLIENTS: Client[] = [
       alt: "Gangnam Medical Concierge's CRM calendar, shown with sample data.",
     },
   },
-  // TODO(founder): the US medspa we are onboarding. Fill in name, url and
-  // domain, then flip draft to false.
+  // Named generically on purpose: no business name or website.
   {
-    slug: "medspa",
-    name: "",
-    url: "",
-    domain: "",
-    kind: "Medspa in the United States",
-    built: "Our newest client. We are setting them up right now.",
-    tags: ["Onboarding"],
-    draft: true,
+    slug: "us-medspas",
+    name: "Medspas in the USA",
+    kind: "Our newest client",
+    built:
+      "One platform for their clinics: online booking, checkout, patient charts and inventory, all in one place. We're setting it up now.",
+    tags: ["Clinic platform", "Onboarding now"],
   },
 ];
 

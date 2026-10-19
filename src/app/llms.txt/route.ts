@@ -23,10 +23,10 @@ export function GET() {
 
   const clients = LIVE_CLIENTS.map(
     (c) =>
-      `### ${c.name} (${c.domain})\n` +
+      `### ${c.name}${c.domain ? ` (${c.domain})` : ""}\n` +
       `${c.kind}.\n\n` +
-      `What we built: ${c.built}\n\n` +
-      `- Website: ${c.url}`,
+      `What we built: ${c.built}` +
+      (c.url ? `\n\n- Website: ${c.url}` : ""),
   ).join("\n\n");
 
   const body = `# ${COMPANY.name}

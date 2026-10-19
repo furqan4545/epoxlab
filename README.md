@@ -60,8 +60,7 @@ npm run lint
    the `email` in the JSON-LD and in `/llms.txt`.
 3. **Write the two missing products.** `viralme` and `friday` in `company.ts` are
    marked `draft: true` and are hidden from the site. Give each a tagline,
-   description, and category, then flip the flag. The same goes for the `medspa`
-   client: add its name and website, then flip its `draft` flag.
+   description, and category, then flip the flag.
 4. **Have counsel read the legal pages.** They are a working baseline written
    against how the products actually bill, not legal advice. The governing-law
    section takes whatever state you put in the address.
