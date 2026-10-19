@@ -1,7 +1,8 @@
 /**
  * Single source of truth for Epoxlab's company and portfolio data.
  *
- * User-facing copy rules: plain language, no long dashes, no jargon.
+ * User-facing copy rules: plain language, short sentences, no long dashes,
+ * no jargon. If a ten year old would not get it, rewrite it.
  * Product descriptions here are taken from each product's own site copy.
  * Do not invent claims: payment reviewers read this page against the
  * product sites, and a mismatch is what gets an account flagged.
@@ -12,11 +13,11 @@ export const COMPANY = {
   legalName: "Epoxlab, LLC",
   domain: "epoxlab.com",
   url: "https://epoxlab.com",
-  tagline: "Software that does the boring half.",
+  tagline: "Beautiful software for companies.",
 
   /** The one-liner. Marketing voice. */
   mission:
-    "Epoxlab builds software that does the parts of a job nobody should have to do twice.",
+    "We make beautiful software for companies. CRMs, dashboards, web apps and Mac apps.",
 
   /**
    * Long form, written for payment and platform review. Covers the four
@@ -24,7 +25,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab is a software studio. We build products that do the parts of a job nobody should have to do twice, across marketing and content production. The people who use them are small businesses, marketing teams, and independent creators, and each product is sold on its own website on a monthly subscription billed by card through Stripe. Access arrives instantly in the browser or as a licensed desktop download, and anyone can cancel from their own billing page at any time.",
+    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Concierge's team works in. We also built four software products: HardLaunch, Skedwave, ScreenShow and BetterSearch. Each product is sold on its own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page.",
 
   founded: "2026",
 
@@ -157,25 +158,95 @@ export const PRODUCTS: Product[] = [
 /** Everything with real copy. This is what the site renders. */
 export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.draft);
 
+export type Client = {
+  slug: string;
+  name: string;
+  /** The client's own public website. Never the software we built for them. */
+  url: string;
+  domain: string;
+  /** Who they are, in a few words. */
+  kind: string;
+  /** What we built for them, in plain words. */
+  built: string;
+  tags: string[];
+  /**
+   * Screenshot under /public. Real client data must never be readable in it:
+   * blur and scramble it first, or use the app's own sample data.
+   */
+  shot?: { src: string; width: number; height: number; alt: string };
+  /** Hidden until real details exist. */
+  draft?: boolean;
+};
+
+export const CLIENTS: Client[] = [
+  {
+    slug: "mixsoon",
+    name: "MIXSOON",
+    url: "https://mixsoon.co.kr",
+    domain: "mixsoon.co.kr",
+    kind: "Korean skincare brand",
+    built:
+      "The CRM their influencer team runs on. It finds creators, emails them, handles contracts and shipping, and tracks every video they post.",
+    tags: ["Influencer CRM", "Web app"],
+    shot: {
+      src: "/work/mixsoon-crm.webp",
+      width: 2912,
+      height: 1676,
+      alt: "MIXSOON's influencer CRM. Creator names, photos and emails are blurred.",
+    },
+  },
+  {
+    slug: "gangnam-concierge",
+    name: "Gangnam Concierge",
+    url: "https://gangnamconcierge.com",
+    domain: "gangnamconcierge.com",
+    kind: "Patient concierge in Seoul",
+    built:
+      "The CRM their whole team works in. Patients, bookings, travel, payments and staff, all in one place, on desktop and phone.",
+    tags: ["Patient CRM", "Web app", "Mobile"],
+    shot: {
+      src: "/work/gangnam-crm.png",
+      width: 1440,
+      height: 900,
+      alt: "Gangnam Concierge's CRM calendar, shown with sample data.",
+    },
+  },
+  // TODO(founder): the US medspa we are onboarding. Fill in name, url and
+  // domain, then flip draft to false.
+  {
+    slug: "medspa",
+    name: "",
+    url: "",
+    domain: "",
+    kind: "Medspa in the United States",
+    built: "Our newest client. We are setting them up right now.",
+    tags: ["Onboarding"],
+    draft: true,
+  },
+];
+
+/** Clients with real details. This is what the site renders. */
+export const LIVE_CLIENTS = CLIENTS.filter((c) => !c.draft);
+
 export const PRINCIPLES = [
   {
     n: "01",
-    title: "Ship the whole thing",
-    body: "A tool that stops at the interesting part is a demo. Every product here handles the boring ninety percent too: the billing, the retries, the timezone, the failure that happens at 3am.",
+    title: "It looks great",
+    body: "People use software they like. Every screen we make is clean, fast and easy to read.",
   },
   {
     n: "02",
-    title: "Small teams, real revenue",
-    body: "No product gets built to be impressive. It gets built because somebody was paying to have the problem solved badly, and would rather pay us to solve it well.",
+    title: "It actually works",
+    body: "Not a demo. The boring parts are done too: logins, payments, emails and backups.",
   },
   {
     n: "03",
-    title: "Own the hard part",
-    body: "The generation engines, the schedulers, and the render workers are ours. Buying that layer means renting your margin and your roadmap from somebody else.",
+    title: "You talk to the builder",
+    body: "No account managers and no middlemen. You message the people writing your code.",
   },
   {
     n: "04",
-    title: "Cancel in one click",
-    body: "Every subscription is self serve, month to month, and cancellable from the customer's own billing page. Nobody has to email us to leave.",
+    title: "Cancel any time",
+    body: "Our product plans are month to month. Cancel from your own billing page. No email needed.",
   },
 ];

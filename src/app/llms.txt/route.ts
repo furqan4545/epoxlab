@@ -1,4 +1,4 @@
-import { COMPANY, LIVE_PRODUCTS, PRINCIPLES } from "@/lib/company";
+import { COMPANY, LIVE_CLIENTS, LIVE_PRODUCTS, PRINCIPLES } from "@/lib/company";
 
 /**
  * /llms.txt — a plain-text brief for language models and answer engines.
@@ -21,6 +21,14 @@ export function GET() {
       `- URL: ${p.url}`,
   ).join("\n\n");
 
+  const clients = LIVE_CLIENTS.map(
+    (c) =>
+      `### ${c.name} (${c.domain})\n` +
+      `${c.kind}.\n\n` +
+      `What we built: ${c.built}\n\n` +
+      `- Website: ${c.url}`,
+  ).join("\n\n");
+
   const body = `# ${COMPANY.name}
 
 > ${COMPANY.mission}
@@ -35,13 +43,19 @@ ${COMPANY.descriptionLong}
 - Founded: ${COMPANY.founded}
 - Registered office: ${COMPANY.address.line1}, ${COMPANY.address.city}, ${COMPANY.address.region} ${COMPANY.address.postal}, ${COMPANY.address.country}
 
+## Clients
+
+Companies we build custom software for.
+
+${clients}
+
+## Products we build
+
 Epoxlab is the software studio that builds the products below. It is their builder,
 not necessarily their owner; some are operated by separate legal entities. Each
 product is sold on its own website, on its own subscription, to its own users.
 Payments are processed by Stripe. Every plan is self serve and cancellable from
 inside the product, without contacting anyone.
-
-## Products we build
 
 ${products}
 
@@ -59,7 +73,7 @@ We do not sell personal data, and we do not use customer content to train models
 
 ## Pages
 
-- ${COMPANY.url}/ — home and product portfolio
+- ${COMPANY.url}/ — home, client work and products
 - ${COMPANY.url}/about — the company and how it operates
 - ${COMPANY.url}/contact — one address for support, billing, privacy and legal
 `;

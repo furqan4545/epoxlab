@@ -18,14 +18,13 @@ export default function AboutPage() {
           <Reveal>
             <p className="label">About</p>
             <h1 className="font-display mt-7 max-w-3xl text-[2.75rem] leading-[1.04] text-paper-50 sm:text-6xl">
-              Four products. One small team.
+              A small team that makes beautiful software.
             </h1>
           </Reveal>
           <Reveal delay={100}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-mist-400">
-              {COMPANY.legalName} is the studio that builds {LIVE_PRODUCTS.length} software
-              products. We do not raise, we do not flip, and we do not build anything we
-              would not use on our own work the same week.
+              We&rsquo;re {COMPANY.name}. We build software for companies: CRMs,
+              dashboards, web apps and Mac apps. Then we keep it running.
             </p>
           </Reveal>
         </div>
@@ -35,31 +34,23 @@ export default function AboutPage() {
         <Seam />
         <div className="grid gap-10 pt-14 md:grid-cols-12 md:gap-16">
           <Reveal className="md:col-span-4">
-            <p className="label">The company</p>
+            <p className="label">The name</p>
           </Reveal>
-          <div className="space-y-6 leading-relaxed text-mist-400 md:col-span-8">
+          <div className="space-y-6 text-lg leading-relaxed text-mist-400 md:col-span-8">
             <Reveal delay={60}>
               <p className="font-display text-[1.75rem] leading-[1.25] text-paper-50 md:text-[2rem]">
-                Epoxy is two parts that are useless alone and permanent together.
+                Epoxy is two parts that turn rock solid once you mix them.
               </p>
             </Reveal>
             <Reveal delay={120}>
               <p>
-                That is roughly the bet. On one side, generation models that can do a
-                startling amount and almost nothing reliably. On the other, the unglamorous
-                machinery that makes output arrive on time, on brand, and on someone&rsquo;s
-                calendar. Neither is a product. Bonded, they are.
+                That&rsquo;s the idea. You know your business. We know software. Put the two
+                together and you get something that holds.
               </p>
               <p>
-                So every tool in the portfolio owns its own hard part. The render workers,
-                the schedulers, the generation engines and the billing spines are ours,
-                which is why the products can be priced on what they actually cost to run
-                rather than on what a vendor charges us this quarter.
-              </p>
-              <p>
-                Customers subscribe on each product&rsquo;s own site and are billed monthly
-                by card. Everything is self serve, month to month, and cancellable from the
-                customer&rsquo;s own billing page without an email to us.
+                We also built {LIVE_PRODUCTS.length} apps that are sold on their own
+                websites. Each one is paid by card, and subscriptions can be cancelled any
+                time from your own billing page.
               </p>
             </Reveal>
           </div>
@@ -69,7 +60,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <Seam />
         <Reveal className="pt-14">
-          <p className="label">Operating principles</p>
+          <p className="label">How we work</p>
         </Reveal>
         <div className="mt-12 space-y-px overflow-hidden rounded-2xl bg-ink-700/70">
           {PRINCIPLES.map((p, i) => (
@@ -87,13 +78,13 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-6 pb-28">
         <Reveal className="rounded-3xl border border-ink-700/70 bg-ink-900 px-8 py-14 md:px-14">
           <h2 className="font-display max-w-xl text-3xl leading-tight text-paper-50 md:text-4xl">
-            The products are the argument.
+            Don&rsquo;t take our word for it.
           </h2>
           <Link
-            href="/#portfolio"
+            href="/#work"
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-paper-50 px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-300 hover:bg-volt-300"
           >
-            See the portfolio
+            See our work
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
           </Link>
         </Reveal>

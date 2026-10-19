@@ -52,9 +52,9 @@ export default async function Image() {
               letterSpacing: -2.2,
             }}
           >
-            <div style={{ display: "flex" }}>Nobody should have to</div>
-            <div style={{ display: "flex" }}>do the same job</div>
-            <div style={{ display: "flex", color: VOLT }}>twice.</div>
+            <div style={{ display: "flex" }}>We make</div>
+            <div style={{ display: "flex", color: VOLT }}>beautiful software</div>
+            <div style={{ display: "flex" }}>for companies.</div>
           </div>
         </div>
 

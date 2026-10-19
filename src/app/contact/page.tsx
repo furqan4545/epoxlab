@@ -10,6 +10,11 @@ export const metadata: Metadata = {
 
 const INCLUDE = [
   {
+    title: "A new project",
+    body: "What your company does, what is slowing you down, and when you need it fixed. A few lines is plenty.",
+    wide: true,
+  },
+  {
     title: "Account and billing",
     body: "The email address on the account, the product name, and the date of the charge. That is everything we need to find you and fix it.",
   },
@@ -41,8 +46,8 @@ export default function ContactPage() {
               Talk to a person.
             </h1>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-mist-400">
-              We answer every message ourselves. Pick the address that matches what you
-              need and you will skip a forwarding step.
+              Want something built, or need help with one of our apps? Send us an email.
+              A real person reads every message and writes back.
             </p>
           </Reveal>
         </div>
@@ -59,8 +64,8 @@ export default function ContactPage() {
             {COMPANY.email}
           </a>
           <p className="mx-auto mt-6 max-w-md leading-relaxed text-mist-400">
-            Support, billing, privacy requests, legal notices and press all land in the
-            same inbox, and the founder reads it.
+            New projects, support, billing, privacy and press all go to the same inbox,
+            and the founder reads it.
           </p>
         </Reveal>
 
@@ -69,7 +74,11 @@ export default function ContactPage() {
         </Reveal>
         <div className="mt-6 grid gap-px overflow-hidden rounded-2xl bg-ink-700/70 sm:grid-cols-2">
           {INCLUDE.map((r, i) => (
-            <Reveal key={r.title} delay={i * 60} className="bg-ink-900 p-8">
+            <Reveal
+              key={r.title}
+              delay={i * 60}
+              className={`bg-ink-900 p-8 ${r.wide ? "sm:col-span-2" : ""}`}
+            >
               <h2 className="font-display text-xl text-paper-50">{r.title}</h2>
               <p className="mt-3 leading-relaxed text-mist-400">{r.body}</p>
             </Reveal>

@@ -6,7 +6,7 @@ const PATHS = ["", "/about", "/contact", "/legal/terms", "/legal/privacy", "/leg
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.map((path) => ({
     url: `${COMPANY.url}${path}`,
-    lastModified: new Date("2026-08-18"),
+    lastModified: new Date("2026-10-19"),
     changeFrequency: path === "" ? "monthly" : "yearly",
     priority: path === "" ? 1 : 0.6,
   }));

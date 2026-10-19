@@ -1,7 +1,17 @@
 # epoxlab.com
 
-The studio site for **Epoxlab, LLC**, the team that builds HardLaunch, Skedwave,
-ScreenShow, and BetterSearch.
+The studio site for **Epoxlab, LLC**. We make software for companies (clients
+like MIXSOON and Gangnam Concierge) and built HardLaunch, Skedwave, ScreenShow,
+and BetterSearch.
+
+Copy rule: plain words, short sentences, no jargon. If a ten year old would not
+get it, rewrite it.
+
+Client screenshots live in `public/work/` and are listed in `CLIENTS` in
+`src/lib/company.ts`. Real client data must never be readable in them: blur and
+scramble names, emails and photos before capturing, or use the app's own sample
+data. A listed screenshot only renders once its file exists. Link each client's
+own website, never the software we built for them.
 
 Epoxlab is the **builder** of these products, not their owner. Some are operated by
 other entities: Skedwave, for one, names `Transpify Co. Ltd` as its legal operator
@@ -29,7 +39,8 @@ npm run lint
 | Path | What |
 | --- | --- |
 | `src/lib/company.ts` | **Single source of truth.** Company details, addresses, emails, and the product list. Edit here, not in the pages. |
-| `src/app/page.tsx` | Home: hero, thesis, portfolio, principles, closing |
+| `src/app/page.tsx` | Home: hero, what we do, work, disclaimer, principles, closing |
+| `public/work/` | Client screenshots, private details blurred |
 | `src/app/about`, `src/app/contact` | Company pages |
 | `src/app/legal/*` | Terms, privacy, refunds |
 | `src/components/logo.tsx` | The mark and lockup |
@@ -49,7 +60,8 @@ npm run lint
    the `email` in the JSON-LD and in `/llms.txt`.
 3. **Write the two missing products.** `viralme` and `friday` in `company.ts` are
    marked `draft: true` and are hidden from the site. Give each a tagline,
-   description, and category, then flip the flag.
+   description, and category, then flip the flag. The same goes for the `medspa`
+   client: add its name and website, then flip its `draft` flag.
 4. **Have counsel read the legal pages.** They are a working baseline written
    against how the products actually bill, not legal advice. The governing-law
    section takes whatever state you put in the address.

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 
 const NAV = [
-  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -43,10 +43,10 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/#portfolio"
+            href="/contact"
             className="rounded-full border border-ink-600 px-4 py-1.5 text-sm text-paper-50 transition-all duration-300 hover:border-volt-400 hover:text-volt-300"
           >
-            Our products
+            Start a project
           </Link>
         </nav>
 
