@@ -25,7 +25,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Concierge's team works in. We also built four software products: HardLaunch, Skedwave, ScreenShow and BetterSearch. Each product is sold on its own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page.",
+    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Medical Concierge's team works in. We also built four software products: HardLaunch, Skedwave, ScreenShow and BetterSearch. Each product is sold on its own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page.",
 
   founded: "2026",
 
@@ -197,10 +197,10 @@ export const CLIENTS: Client[] = [
   },
   {
     slug: "gangnam-concierge",
-    name: "Gangnam Concierge",
-    url: "https://gangnamconcierge.com",
-    domain: "gangnamconcierge.com",
-    kind: "Patient concierge in Seoul",
+    name: "Gangnam Medical Concierge",
+    url: "https://gangnammedicalconcierge.com",
+    domain: "gangnammedicalconcierge.com",
+    kind: "Medical concierge in Seoul",
     built:
       "The CRM their whole team works in. Patients, bookings, travel, payments and staff, all in one place, on desktop and phone.",
     tags: ["Patient CRM", "Web app", "Mobile"],
@@ -208,7 +208,7 @@ export const CLIENTS: Client[] = [
       src: "/work/gangnam-crm.png",
       width: 1440,
       height: 900,
-      alt: "Gangnam Concierge's CRM calendar, shown with sample data.",
+      alt: "Gangnam Medical Concierge's CRM calendar, shown with sample data.",
     },
   },
   // TODO(founder): the US medspa we are onboarding. Fill in name, url and

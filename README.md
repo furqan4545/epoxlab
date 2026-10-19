@@ -1,7 +1,7 @@
 # epoxlab.com
 
 The studio site for **Epoxlab, LLC**. We make software for companies (clients
-like MIXSOON and Gangnam Concierge) and built HardLaunch, Skedwave, ScreenShow,
+like MIXSOON and Gangnam Medical Concierge) and built HardLaunch, Skedwave, ScreenShow,
 and BetterSearch.
 
 Copy rule: plain words, short sentences, no jargon. If a ten year old would not
