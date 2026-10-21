@@ -1,4 +1,4 @@
-import { COMPANY, LIVE_PRODUCTS } from "@/lib/company";
+import { COMPANY, LIVE_PRODUCTS, STREET_ADDRESS } from "@/lib/company";
 
 /**
  * JSON-LD for search engines and for the answer engines that increasingly sit in
@@ -25,7 +25,7 @@ export function StructuredData() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: COMPANY.address.line1,
+      streetAddress: STREET_ADDRESS,
       addressLocality: COMPANY.address.city,
       addressRegion: COMPANY.address.region,
       postalCode: COMPANY.address.postal,

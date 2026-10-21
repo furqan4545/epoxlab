@@ -1,4 +1,4 @@
-import { COMPANY, LIVE_CLIENTS, LIVE_PRODUCTS, PRINCIPLES } from "@/lib/company";
+import { COMPANY, LIVE_CLIENTS, LIVE_PRODUCTS, PRINCIPLES, STREET_ADDRESS } from "@/lib/company";
 
 /**
  * /llms.txt — a plain-text brief for language models and answer engines.
@@ -41,7 +41,7 @@ ${COMPANY.descriptionLong}
 - Website: ${COMPANY.url}
 - Contact: ${COMPANY.email}
 - Founded: ${COMPANY.founded}
-- Registered office: ${COMPANY.address.line1}, ${COMPANY.address.city}, ${COMPANY.address.region} ${COMPANY.address.postal}, ${COMPANY.address.country}
+- Registered office: ${STREET_ADDRESS}, ${COMPANY.address.city}, ${COMPANY.address.region} ${COMPANY.address.postal}, ${COMPANY.address.country}
 
 ## Clients
 

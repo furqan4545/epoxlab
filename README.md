@@ -52,19 +52,16 @@ npm run lint
 
 ## Before this goes live
 
-1. **Fill in the registered address** in `src/lib/company.ts`. It renders as
-   `[Registered address]` in the footer, on `/contact`, and in all three legal
-   pages until you do.
-2. **Set up `hello@epoxlab.com`.** It is the only address on the site, and it
+1. **Set up `hello@epoxlab.com`.** It is the only address on the site, and it
    carries support, billing, privacy requests, legal notices and press. It is also
    the `email` in the JSON-LD and in `/llms.txt`.
-3. **Write the two missing products.** `viralme` and `friday` in `company.ts` are
+2. **Write the two missing products.** `viralme` and `friday` in `company.ts` are
    marked `draft: true` and are hidden from the site. Give each a tagline,
    description, and category, then flip the flag.
-4. **Have counsel read the legal pages.** They are a working baseline written
+3. **Have counsel read the legal pages.** They are a working baseline written
    against how the products actually bill, not legal advice. The governing-law
    section takes whatever state you put in the address.
-5. **Confirm the refund policy matches every product.** The "no refund once the
+4. **Confirm the refund policy matches every product.** The "no refund once the
    generation engine has been called" rule mirrors HardLaunch. Check it against
    ScreenShow and BetterSearch, which sell differently.
 

@@ -33,15 +33,16 @@ export const COMPANY = {
   email: "hello@epoxlab.com",
 
   /**
-   * TODO(founder): replace with the registered address on the LLC filing.
-   * Stripe and every legal page below need the real one before launch.
+   * Registered address of the Delaware LLC: the registered agent's office,
+   * as shown in Stripe Atlas. `region` is the full state name because the
+   * terms read "the laws of the State of {region}".
    */
   address: {
-    line1: "[Registered address]",
-    line2: "",
-    city: "[City]",
-    region: "[State]",
-    postal: "[ZIP]",
+    line1: "131 Continental Dr",
+    line2: "Suite 305",
+    city: "Newark",
+    region: "Delaware",
+    postal: "19713",
     country: "United States",
   },
 
@@ -51,6 +52,11 @@ export const COMPANY = {
     handle: "@iamfurqanalii",
   },
 } as const;
+
+/** Both street lines on one line, for sentences and structured data. */
+export const STREET_ADDRESS = [COMPANY.address.line1, COMPANY.address.line2]
+  .filter(Boolean)
+  .join(", ");
 
 export type Product = {
   slug: string;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, STREET_ADDRESS } from "@/lib/company";
 import { LegalPage } from "@/components/legal-page";
 
 // NOTE(founder): drafted as a working baseline, not as legal advice. Have
@@ -162,7 +162,7 @@ export default function TermsPage() {
       <p>
         Questions about these terms go to{" "}
         <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, or by post to{" "}
-        {COMPANY.legalName}, {COMPANY.address.line1}, {COMPANY.address.city},{" "}
+        {COMPANY.legalName}, {STREET_ADDRESS}, {COMPANY.address.city},{" "}
         {COMPANY.address.region} {COMPANY.address.postal}, {COMPANY.address.country}.
       </p>
     </LegalPage>
