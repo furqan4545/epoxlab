@@ -69,6 +69,7 @@ export function StructuredData() {
         offers: {
           "@type": "Offer",
           category: p.billing,
+          ...(p.billing === "Free and open source" ? { price: "0", priceCurrency: "USD" } : {}),
           availability: "https://schema.org/InStock",
         },
       },

@@ -243,13 +243,20 @@ export default function Home() {
             <h3 className="font-display mt-4 text-3xl text-paper-50 md:text-4xl">Apps on the market</h3>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-mist-500">
-            Each one is sold on its own website, to its own customers.
+            Each one has its own website and its own users.
           </p>
         </Reveal>
 
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink-700/70 sm:grid-cols-2">
           {LIVE_PRODUCTS.map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={i * 70} className="bg-ink-900">
+            <Reveal
+              as="li"
+              key={p.slug}
+              delay={i * 70}
+              className={`bg-ink-900 ${
+                LIVE_PRODUCTS.length % 2 === 1 && i === LIVE_PRODUCTS.length - 1 ? "sm:col-span-2" : ""
+              }`}
+            >
               <a
                 href={p.url}
                 target="_blank"

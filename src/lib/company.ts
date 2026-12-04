@@ -25,7 +25,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Medical Concierge's team works in. We also built four software products: HardLaunch, Skedwave, ScreenShow and BetterSearch. Each product is sold on its own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page.",
+    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Medical Concierge's team works in. We also built five software products. HardLaunch, Skedwave, ScreenShow and BetterSearch are each sold on their own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page. YummyOrange is a free, open-source Mac app.",
 
   founded: "2026",
 
@@ -70,7 +70,13 @@ export type Product = {
   /** How the customer gets it. */
   delivery: "Web app" | "macOS app";
   /** How it is sold. */
-  billing: "Monthly subscription" | "Subscription and credit packs" | "One time licence";
+  billing:
+    | "Monthly subscription"
+    | "Subscription and credit packs"
+    | "One time licence"
+    | "Free and open source";
+  /** Support email, for a product whose support is by email, not a help page. */
+  support?: string;
   status: "Live" | "In development";
   /** Draft products are hidden until real copy exists for them. */
   draft?: boolean;
@@ -131,6 +137,20 @@ export const PRODUCTS: Product[] = [
     status: "Live",
     category: "Productivity",
   },
+  {
+    slug: "yummyorange",
+    name: "YummyOrange",
+    url: "https://yummyorange.com",
+    domain: "yummyorange.com",
+    tagline: "Convert, edit or shrink a file while you drag it.",
+    description:
+      "A free, open-source Mac menu bar app. Start dragging a file, press Shift, Command or Option, and a wheel opens under the pointer. Drop the file on the wheel to convert it, edit a PDF's text, compress it or trim it. Files never leave the Mac, and the new file is saved next to the original. Runs on macOS 13 or later on Apple silicon.",
+    delivery: "macOS app",
+    billing: "Free and open source",
+    support: "ali@yummyorange.com",
+    status: "Live",
+    category: "File tools",
+  },
   // TODO(founder): these two need one honest line each before they go live.
   // Flip draft to false once the copy below is real.
   {
@@ -163,6 +183,17 @@ export const PRODUCTS: Product[] = [
 
 /** Everything with real copy. This is what the site renders. */
 export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.draft);
+
+/** Live products people pay for, and the free ones. */
+export const PAID_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.billing !== "Free and open source");
+export const FREE_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.billing === "Free and open source");
+
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** Small counts as words ("five"), bigger ones as digits. */
+export function countWord(n: number) {
+  return NUMBER_WORDS[n] ?? String(n);
+}
 
 export type Client = {
   slug: string;

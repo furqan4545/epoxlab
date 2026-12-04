@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COMPANY, LIVE_PRODUCTS, PRINCIPLES } from "@/lib/company";
+import {
+  COMPANY,
+  FREE_PRODUCTS,
+  LIVE_PRODUCTS,
+  PAID_PRODUCTS,
+  PRINCIPLES,
+  countWord,
+} from "@/lib/company";
+
+const paidCount = countWord(PAID_PRODUCTS.length);
+const freeNames = FREE_PRODUCTS.map((p) => p.name).join(" and ");
 import { Reveal } from "@/components/reveal";
 import { Seam } from "@/components/seam";
 
@@ -48,9 +58,14 @@ export default function AboutPage() {
                 together and you get something that holds.
               </p>
               <p>
-                We also built {LIVE_PRODUCTS.length} apps that are sold on their own
-                websites. Each one is paid by card, and subscriptions can be cancelled any
-                time from your own billing page.
+                We also built {countWord(LIVE_PRODUCTS.length)} apps.{" "}
+                {paidCount.charAt(0).toUpperCase() + paidCount.slice(1)}{" "}
+                {PAID_PRODUCTS.length === 1 ? "is" : "are"} sold on their own websites. You
+                pay by card, and you can cancel a subscription any time from your own billing
+                page.
+                {FREE_PRODUCTS.length > 0
+                  ? ` ${freeNames} ${FREE_PRODUCTS.length === 1 ? "is" : "are"} free and open source.`
+                  : null}
               </p>
             </Reveal>
           </div>

@@ -18,6 +18,7 @@ export function GET() {
       `- Delivered as: ${p.delivery}\n` +
       `- Sold as: ${p.billing}\n` +
       `- Status: ${p.status}\n` +
+      (p.support ? `- Support: ${p.support}\n` : "") +
       `- URL: ${p.url}`,
   ).join("\n\n");
 
@@ -53,9 +54,10 @@ ${clients}
 
 Epoxlab is the software studio that builds the products below. It is their builder,
 not necessarily their owner; some are operated by separate legal entities. Each
-product is sold on its own website, on its own subscription, to its own users.
+paid product is sold on its own website, on its own subscription, to its own users.
 Payments are processed by Stripe. Every plan is self serve and cancellable from
-inside the product, without contacting anyone.
+inside the product, without contacting anyone. Products sold as "Free and open
+source" cost nothing and have no plan to buy or cancel.
 
 ${products}
 

@@ -99,15 +99,14 @@ export default function ContactPage() {
               {LIVE_PRODUCTS.map((p) => (
                 <li key={p.slug}>
                   <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={p.support ? `mailto:${p.support}` : p.url}
+                    {...(p.support ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                     className="group flex items-center justify-between gap-4 bg-ink-900 px-5 py-4 transition-colors hover:bg-ink-850"
                   >
                     <span className="text-paper-50 transition-colors group-hover:text-volt-300">
                       {p.name}
                     </span>
-                    <span className="font-mono text-xs text-mist-500">{p.domain}</span>
+                    <span className="font-mono text-xs text-mist-500">{p.support ?? p.domain}</span>
                   </a>
                 </li>
               ))}
