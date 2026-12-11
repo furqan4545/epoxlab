@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Mono, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, LIVE_PRODUCTS } from "@/lib/company";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/structured-data";
@@ -61,10 +61,7 @@ export const metadata: Metadata = {
     "custom software for companies",
     "custom CRM development",
     "web app development",
-    "HardLaunch",
-    "Skedwave",
-    "ScreenShow",
-    "BetterSearch",
+    ...LIVE_PRODUCTS.map((p) => p.name),
   ],
   authors: [{ name: COMPANY.legalName, url: COMPANY.url }],
   creator: COMPANY.legalName,

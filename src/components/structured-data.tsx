@@ -1,4 +1,4 @@
-import { COMPANY, LIVE_PRODUCTS, STREET_ADDRESS } from "@/lib/company";
+import { COMPANY, LIVE_PRODUCTS, OPERATING_SYSTEM, STREET_ADDRESS, isFree } from "@/lib/company";
 
 /**
  * JSON-LD for search engines and for the answer engines that increasingly sit in
@@ -64,13 +64,14 @@ export function StructuredData() {
         url: p.url,
         description: p.description,
         applicationCategory: p.category,
-        operatingSystem: p.delivery === "macOS app" ? "macOS" : "Web browser",
+        operatingSystem: OPERATING_SYSTEM[p.delivery],
         creator: { "@id": `${COMPANY.url}/#organization` },
         offers: {
           "@type": "Offer",
           category: p.billing,
-          ...(p.billing === "Free and open source" ? { price: "0", priceCurrency: "USD" } : {}),
-          availability: "https://schema.org/InStock",
+          ...(isFree(p) ? { price: "0", priceCurrency: "USD" } : {}),
+          // Nothing to stock until it ships, so no availability is claimed.
+          ...(p.status === "Live" ? { availability: "https://schema.org/InStock" } : {}),
         },
       },
     })),

@@ -7,6 +7,8 @@ import {
   LIVE_CLIENTS,
   LIVE_PRODUCTS,
   PRINCIPLES,
+  UPCOMING_PRODUCTS,
+  countWord,
   type Client,
 } from "@/lib/company";
 import { Reveal } from "@/components/reveal";
@@ -42,6 +44,32 @@ function Chip({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+
+/** Not out yet. The accent as a hairline, never a fill. */
+function StatusChip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full border border-volt-400/50 px-3 py-1 text-xs text-volt-300">
+      {children}
+    </span>
+  );
+}
+
+/**
+ * The last card stretches to fill its row: two columns from sm, three from lg.
+ * Written out in full so Tailwind sees every class.
+ */
+function lastCardSpan(count: number) {
+  const sm = count % 2 === 1 ? "sm:col-span-2" : "";
+  const lg = ["lg:col-span-1", "lg:col-span-3", "lg:col-span-2"][count % 3];
+  return `${sm} ${lg}`;
+}
+
+const upcomingNote =
+  UPCOMING_PRODUCTS.length > 0
+    ? ` ${countWord(UPCOMING_PRODUCTS.length).replace(/^./, (c) => c.toUpperCase())} ${
+        UPCOMING_PRODUCTS.length === 1 ? "is" : "are"
+      } still on the way.`
+    : "";
 
 function ArrowUpRight({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -206,7 +234,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mist-400">
-                We build CRMs, dashboards, web apps and Mac apps for companies. We design
+                We build CRMs, dashboards, web apps, Mac apps and phone apps for companies. We design
                 them, build them and keep them running. Your team just uses them.
               </p>
             </Reveal>
@@ -240,22 +268,20 @@ export default function Home() {
         <Reveal className="mt-28 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="label">More we&rsquo;ve built</p>
-            <h3 className="font-display mt-4 text-3xl text-paper-50 md:text-4xl">Apps on the market</h3>
+            <h3 className="font-display mt-4 text-3xl text-paper-50 md:text-4xl">Apps we made</h3>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-mist-500">
-            Each one has its own website and its own users.
+            Each one has its own website.{upcomingNote}
           </p>
         </Reveal>
 
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink-700/70 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink-700/70 sm:grid-cols-2 lg:grid-cols-3">
           {LIVE_PRODUCTS.map((p, i) => (
             <Reveal
               as="li"
               key={p.slug}
-              delay={i * 70}
-              className={`bg-ink-900 ${
-                LIVE_PRODUCTS.length % 2 === 1 && i === LIVE_PRODUCTS.length - 1 ? "sm:col-span-2" : ""
-              }`}
+              delay={(i % 3) * 70}
+              className={`bg-ink-900 ${i === LIVE_PRODUCTS.length - 1 ? lastCardSpan(LIVE_PRODUCTS.length) : ""}`}
             >
               <a
                 href={p.url}
@@ -276,6 +302,7 @@ export default function Home() {
                   <p className="mt-3 leading-relaxed text-mist-400">{p.tagline}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  {p.status !== "Live" ? <StatusChip>{p.status}</StatusChip> : null}
                   {[p.delivery, p.billing].map((chip) => (
                     <Chip key={chip}>{chip}</Chip>
                   ))}

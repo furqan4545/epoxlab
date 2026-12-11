@@ -3,16 +3,34 @@ import Link from "next/link";
 import {
   COMPANY,
   FREE_PRODUCTS,
+  FREE_TO_START_PRODUCTS,
   LIVE_PRODUCTS,
   PAID_PRODUCTS,
   PRINCIPLES,
+  UPCOMING_PRODUCTS,
   countWord,
+  listNames,
 } from "@/lib/company";
-
-const paidCount = countWord(PAID_PRODUCTS.length);
-const freeNames = FREE_PRODUCTS.map((p) => p.name).join(" and ");
 import { Reveal } from "@/components/reveal";
 import { Seam } from "@/components/seam";
+
+const isAre = (n: number) => (n === 1 ? "is" : "are");
+const paidCount = countWord(PAID_PRODUCTS.length);
+
+/** How the apps are sold, one short sentence per group, built from company.ts. */
+const productsSummary = [
+  `We also built ${countWord(LIVE_PRODUCTS.length)} apps.`,
+  PAID_PRODUCTS.length > 0 &&
+    `${paidCount.charAt(0).toUpperCase() + paidCount.slice(1)} ${isAre(PAID_PRODUCTS.length)} sold on their own websites. You pay by card, and you can cancel a subscription any time from your own billing page.`,
+  FREE_TO_START_PRODUCTS.length > 0 &&
+    `${listNames(FREE_TO_START_PRODUCTS)} ${isAre(FREE_TO_START_PRODUCTS.length)} free to use, with optional paid extras.`,
+  FREE_PRODUCTS.length > 0 &&
+    `${listNames(FREE_PRODUCTS)} ${isAre(FREE_PRODUCTS.length)} free.`,
+  UPCOMING_PRODUCTS.length > 0 &&
+    `${listNames(UPCOMING_PRODUCTS)} ${UPCOMING_PRODUCTS.length === 1 ? "isn't" : "aren't"} out yet.`,
+]
+  .filter(Boolean)
+  .join(" ");
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,7 +52,7 @@ export default function AboutPage() {
           <Reveal delay={100}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-mist-400">
               We&rsquo;re {COMPANY.name}. We build software for companies: CRMs,
-              dashboards, web apps and Mac apps. Then we keep it running.
+              dashboards, web apps, Mac apps and phone apps. Then we keep it running.
             </p>
           </Reveal>
         </div>
@@ -57,16 +75,7 @@ export default function AboutPage() {
                 That&rsquo;s the idea. You know your business. We know software. Put the two
                 together and you get something that holds.
               </p>
-              <p>
-                We also built {countWord(LIVE_PRODUCTS.length)} apps.{" "}
-                {paidCount.charAt(0).toUpperCase() + paidCount.slice(1)}{" "}
-                {PAID_PRODUCTS.length === 1 ? "is" : "are"} sold on their own websites. You
-                pay by card, and you can cancel a subscription any time from your own billing
-                page.
-                {FREE_PRODUCTS.length > 0
-                  ? ` ${freeNames} ${FREE_PRODUCTS.length === 1 ? "is" : "are"} free and open source.`
-                  : null}
-              </p>
+              <p>{productsSummary}</p>
             </Reveal>
           </div>
         </div>

@@ -14,9 +14,14 @@ export default function RefundsPage() {
   return (
     <LegalPage
       title="Refunds and cancellation"
-      updated="18 August 2026"
+      updated="11 December 2026"
       summary="Cancel any time from inside the product, keep access until the end of the period you paid for, and get your money back where we have not already spent it on your behalf."
     >
+      <p>
+        Some products set their own refund terms on their own website, like the EscapeCouch
+        founder pass. Where a product does, its own terms apply to that product.
+      </p>
+
       <h2>1. Cancelling</h2>
       <p>
         Every subscription is month to month and cancellable by you, at any time, from the

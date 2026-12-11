@@ -17,7 +17,7 @@ export const COMPANY = {
 
   /** The one-liner. Marketing voice. */
   mission:
-    "We make beautiful software for companies. CRMs, dashboards, web apps and Mac apps.",
+    "We make beautiful software for companies. CRMs, dashboards, web apps, Mac apps and phone apps.",
 
   /**
    * Long form, written for payment and platform review. Covers the four
@@ -25,7 +25,7 @@ export const COMPANY = {
    * billed, and how it is delivered.
    */
   descriptionLong:
-    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Medical Concierge's team works in. We also built five software products. HardLaunch, Skedwave, ScreenShow and BetterSearch are each sold on their own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page. YummyOrange is a free, open-source Mac app.",
+    "Epoxlab is a small software studio. We design and build software for companies, like the influencer CRM the skincare brand MIXSOON runs on and the CRM Gangnam Medical Concierge's team works in. We also built nine software products. HardLaunch, Skedwave, ScreenShow and BetterSearch are each sold on their own website and paid by card through Stripe. You get access right away, in the browser or as a Mac download, and subscriptions can be cancelled any time from your own billing page. EscapeCouch, a push-up game for iPhone, is free on the App Store and sells an optional yearly founder pass. YummySEO checks websites for search problems for free and sells credit packs for AI reviews and reports. Both are paid by card through Stripe. YummyOrange is a free, open-source Mac app. RecordPOV and Goyo AI are free phone apps that are not out yet.",
 
   founded: "2026",
 
@@ -68,16 +68,20 @@ export type Product = {
   /** One paragraph, taken from the product's own site. */
   description: string;
   /** How the customer gets it. */
-  delivery: "Web app" | "macOS app";
+  delivery: "Web app" | "macOS app" | "iPhone app" | "iPhone and Android app";
   /** How it is sold. */
   billing:
     | "Monthly subscription"
     | "Subscription and credit packs"
     | "One time licence"
-    | "Free and open source";
+    | "Free app and yearly pass"
+    | "Free and credit packs"
+    | "Free and open source"
+    | "Free";
   /** Support email, for a product whose support is by email, not a help page. */
   support?: string;
-  status: "Live" | "In development";
+  /** "Coming soon" is built and waiting on launch; "In development" is still being built. */
+  status: "Live" | "Coming soon" | "In development";
   /** Draft products are hidden until real copy exists for them. */
   draft?: boolean;
   /** Two or three words, used for the index list. */
@@ -138,6 +142,34 @@ export const PRODUCTS: Product[] = [
     category: "Productivity",
   },
   {
+    slug: "escapecouch",
+    name: "EscapeCouch",
+    url: "https://escapecouch.com",
+    domain: "escapecouch.com",
+    tagline: "Your next high score is a workout.",
+    description:
+      "A push-up game for iPhone. Every push-up is real exercise, and you chase a high score while you do them. Play alone, challenge a friend live, or send a Beat my score challenge they can play later. No gym and no equipment, just your phone and some floor. The app is free on the App Store. Before paid hosting launches, a yearly founder pass for unlimited challenge hosting is sold by card through Stripe, with a full refund within 7 days of your paid access starting. Friends always join free.",
+    delivery: "iPhone app",
+    billing: "Free app and yearly pass",
+    support: "support@escapecouch.com",
+    status: "Live",
+    category: "Fitness game",
+  },
+  {
+    slug: "yummyseo",
+    name: "YummySEO",
+    url: "https://yummyseo.com",
+    domain: "yummyseo.com",
+    tagline: "Let Google and AI find and recommend your site.",
+    description:
+      "Audit your site free. YummySEO checks up to 100 pages, with no account needed, and finds broken pages, weak titles and pages search engines can't index. AI reviews and reports use credits you buy by card through Stripe, and the price of each run is shown before you start it. There is also a free, open-source Claude Code plugin that finds the searches your competitor has a page for and you don't.",
+    delivery: "Web app",
+    billing: "Free and credit packs",
+    support: "ali@yummyorange.com",
+    status: "Live",
+    category: "SEO",
+  },
+  {
     slug: "yummyorange",
     name: "YummyOrange",
     url: "https://yummyorange.com",
@@ -150,6 +182,32 @@ export const PRODUCTS: Product[] = [
     support: "ali@yummyorange.com",
     status: "Live",
     category: "File tools",
+  },
+  {
+    slug: "recordpov",
+    name: "RecordPOV",
+    url: "https://recordpov.app",
+    domain: "recordpov.app",
+    tagline: "See a viral Reel? Roast it.",
+    description:
+      "Record your reaction right on top of a video. On Android, paste the link to an Instagram Reel. On iPhone, pick a clip from Photos. Then hit Record and talk while it plays. Captions are made on your phone, and your recordings and drafts stay on your device. Completely free, with no subscription. The iPhone app is waiting on App Store review and Android is coming soon.",
+    delivery: "iPhone and Android app",
+    billing: "Free",
+    status: "Coming soon",
+    category: "Reaction videos",
+  },
+  {
+    slug: "goyoai",
+    name: "Goyo AI",
+    url: "https://goyoai.app",
+    domain: "goyoai.app",
+    tagline: "They change numbers. You block the pattern.",
+    description:
+      "An iPhone app for spam calls that keep coming from new numbers. You choose the first digits the numbers share, and Goyo blocks every number that starts with them, using the iPhone's own call blocking. An Always allow list keeps important callers ringing. Optional AI reviews notes you type about a suspicious call. It never listens to calls. Goyo is free, still in development and not on the App Store yet. The website has a browser demo.",
+    delivery: "iPhone app",
+    billing: "Free",
+    status: "In development",
+    category: "Call blocking",
   },
   // TODO(founder): these two need one honest line each before they go live.
   // Flip draft to false once the copy below is real.
@@ -184,15 +242,41 @@ export const PRODUCTS: Product[] = [
 /** Everything with real copy. This is what the site renders. */
 export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.draft);
 
-/** Live products people pay for, and the free ones. */
-export const PAID_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.billing !== "Free and open source");
-export const FREE_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.billing === "Free and open source");
+/** Costs nothing: no plan, pass or credits to buy. */
+export function isFree(p: Product) {
+  return p.billing === "Free" || p.billing === "Free and open source";
+}
+
+/** Free to use, with something optional to buy. */
+function isFreeToStart(p: Product) {
+  return p.billing === "Free app and yearly pass" || p.billing === "Free and credit packs";
+}
+
+/** Products you pay for, free ones with paid extras, fully free ones, and ones not out yet. */
+export const PAID_PRODUCTS = LIVE_PRODUCTS.filter((p) => !isFree(p) && !isFreeToStart(p));
+export const FREE_TO_START_PRODUCTS = LIVE_PRODUCTS.filter(isFreeToStart);
+export const FREE_PRODUCTS = LIVE_PRODUCTS.filter(isFree);
+export const UPCOMING_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.status !== "Live");
+
+/** schema.org operatingSystem for each way a product is delivered. */
+export const OPERATING_SYSTEM: Record<Product["delivery"], string> = {
+  "Web app": "Web browser",
+  "macOS app": "macOS",
+  "iPhone app": "iOS",
+  "iPhone and Android app": "iOS, Android",
+};
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 /** Small counts as words ("five"), bigger ones as digits. */
 export function countWord(n: number) {
   return NUMBER_WORDS[n] ?? String(n);
+}
+
+/** Product names as a plain list: "A", "A and B", "A, B and C". */
+export function listNames(products: Product[]) {
+  const names = products.map((p) => p.name);
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
 export type Client = {

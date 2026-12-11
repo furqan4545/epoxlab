@@ -54,10 +54,13 @@ ${clients}
 
 Epoxlab is the software studio that builds the products below. It is their builder,
 not necessarily their owner; some are operated by separate legal entities. Each
-paid product is sold on its own website, on its own subscription, to its own users.
-Payments are processed by Stripe. Every plan is self serve and cancellable from
-inside the product, without contacting anyone. Products sold as "Free and open
-source" cost nothing and have no plan to buy or cancel.
+paid product is sold on its own website, to its own users. Payments are processed by
+Stripe. Every subscription is self serve and cancellable from inside the product,
+without contacting anyone. Products sold as "Free" or "Free and open source" cost
+nothing and have no plan to buy or cancel. Products sold as "Free app and yearly
+pass" or "Free and credit packs" are free to use and sell optional extras, under
+terms on their own website. Products whose status is "Coming soon" or "In
+development" are not out yet.
 
 ${products}
 

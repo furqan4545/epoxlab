@@ -2,7 +2,12 @@
 
 The studio site for **Epoxlab, LLC**. We make software for companies (clients
 like MIXSOON and Gangnam Medical Concierge) and built HardLaunch, Skedwave, ScreenShow,
-and BetterSearch.
+BetterSearch, EscapeCouch, YummySEO, YummyOrange, RecordPOV and Goyo AI.
+
+Products that are not out yet stay listed with `status: "Coming soon"` or
+`"In development"` in `company.ts`, which puts a status chip on their card. Flip it
+to `"Live"` the day each one ships. `descriptionLong` names the products by hand, so
+update it too when one is added or launches.
 
 Copy rule: plain words, short sentences, no jargon. If a ten year old would not
 get it, rewrite it.
@@ -63,7 +68,8 @@ npm run lint
    section takes whatever state you put in the address.
 4. **Confirm the refund policy matches every product.** The "no refund once the
    generation engine has been called" rule mirrors HardLaunch. Check it against
-   ScreenShow and BetterSearch, which sell differently.
+   ScreenShow and BetterSearch, which sell differently. EscapeCouch and YummySEO
+   carry their own terms, and the refunds page defers to them.
 
 ## Brand assets
 
